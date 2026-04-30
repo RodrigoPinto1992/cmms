@@ -16,30 +16,66 @@
 
 
 -- Volcando estructura de base de datos para cmms
-DROP DATABASE IF EXISTS `cmms`;
 CREATE DATABASE IF NOT EXISTS `cmms` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci */;
 USE `cmms`;
 
+-- Volcando estructura para tabla cmms.cliente
+CREATE TABLE IF NOT EXISTS `cliente` (
+  `id_cliente` int(4) unsigned NOT NULL AUTO_INCREMENT,
+  `nombre_cliente` varchar(100) NOT NULL,
+  PRIMARY KEY (`id_cliente`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
+
+-- La exportación de datos fue deseleccionada.
+
+-- Volcando estructura para tabla cmms.equipo
+CREATE TABLE IF NOT EXISTS `equipo` (
+  `numero_serie` varchar(25) NOT NULL,
+  `id_modelo` int(4) unsigned NOT NULL,
+  `id_cliente` int(4) unsigned NOT NULL,
+  `clase_60601` varchar(25) DEFAULT NULL,
+  `tipo_60601` varchar(25) DEFAULT NULL,
+  PRIMARY KEY (`numero_serie`),
+  KEY `FK_id_modelo` (`id_modelo`),
+  KEY `FK_id_cliente` (`id_cliente`),
+  CONSTRAINT `FK_id_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id_cliente`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `FK_id_modelo` FOREIGN KEY (`id_modelo`) REFERENCES `modelo` (`id_modelo`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
+
+-- La exportación de datos fue deseleccionada.
+
 -- Volcando estructura para tabla cmms.fabricante
-DROP TABLE IF EXISTS `fabricante`;
 CREATE TABLE IF NOT EXISTS `fabricante` (
   `id_fabricante` int(4) unsigned NOT NULL AUTO_INCREMENT,
   `nombre_fabricante` varchar(50) NOT NULL,
   PRIMARY KEY (`id_fabricante`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci COMMENT='listado de fabricantes/marcas de dispositivos medicos';
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci COMMENT='listado de fabricantes/marcas de dispositivos medicos';
 
 -- La exportación de datos fue deseleccionada.
 
 -- Volcando estructura para tabla cmms.modelo
-DROP TABLE IF EXISTS `modelo`;
 CREATE TABLE IF NOT EXISTS `modelo` (
   `id_modelo` int(4) unsigned NOT NULL AUTO_INCREMENT,
   `id_fabricante` int(4) unsigned NOT NULL,
   `nombre_modelo` varchar(50) NOT NULL,
+  `id_gmdn` varchar(6) NOT NULL,
   PRIMARY KEY (`id_modelo`),
-  KEY `if_fabricante_fk` (`id_fabricante`),
-  CONSTRAINT `if_fabricante_fk` FOREIGN KEY (`id_fabricante`) REFERENCES `fabricante` (`id_fabricante`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci COMMENT='modelos de dispositivos médicos propios de cada fabricante';
+  KEY `FK_id_fabricante` (`id_fabricante`),
+  KEY `FK_id_gmdn` (`id_gmdn`),
+  CONSTRAINT `FK_id_fabricante` FOREIGN KEY (`id_fabricante`) REFERENCES `fabricante` (`id_fabricante`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `FK_id_gmdn` FOREIGN KEY (`id_gmdn`) REFERENCES `tipo_equipo` (`id_gmdn`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci COMMENT='modelos de dispositivos médicos propios de cada fabricante';
+
+-- La exportación de datos fue deseleccionada.
+
+-- Volcando estructura para tabla cmms.tipo_equipo
+CREATE TABLE IF NOT EXISTS `tipo_equipo` (
+  `id_gmdn` varchar(6) NOT NULL,
+  `nombre_comun` varchar(50) NOT NULL,
+  `nombre_gmdn` varchar(100) NOT NULL,
+  `descrip_gmdn` varchar(300) NOT NULL,
+  PRIMARY KEY (`id_gmdn`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
 
 -- La exportación de datos fue deseleccionada.
 
